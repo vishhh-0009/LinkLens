@@ -71,7 +71,7 @@ function UrlForm() {
             <button
               onClick={() => {
                 navigator.clipboard.writeText(
-                  `${import.meta.env.VITE_API_URL}/api/links/${result.shortCode}`,
+                  `${import.meta.env.VITE_API_URL}/api/links/${result.short_code}`,
                 );
 
                 alert("Link copied successfully 🚀");

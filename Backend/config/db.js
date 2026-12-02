@@ -1,5 +1,7 @@
 const mysql = require("mysql2");
 
+const useSSL = process.env.DB_SSL === "true";
+
 const db = mysql.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
@@ -12,6 +14,8 @@ const db = mysql.createPool({
   queueLimit: 0,
   enableKeepAlive: true,
   keepAliveInitialDelay: 0,
+
+  ssl: useSSL ? { minVersion: "TLSv1.2", rejectUnauthorized: true } : undefined,
 });
 
 // Test database connection

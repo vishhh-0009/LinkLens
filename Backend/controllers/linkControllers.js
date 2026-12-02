@@ -153,7 +153,7 @@ const generateQR = async (req, res) => {
   const { short_code } = req.params;
 
   try {
-    const shortUrl = `http://localhost:5000/api/links/${short_code}`;
+    const shortUrl = `${req.protocol}://${req.get("host")}/api/links/${short_code}`;
 
     const qrCode = await QRCode.toDataURL(shortUrl);
 

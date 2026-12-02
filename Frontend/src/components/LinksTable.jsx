@@ -125,7 +125,7 @@ function LinksTable() {
                     <button
                       onClick={() => {
                         navigator.clipboard.writeText(
-                          `${import.meta.env.VITE_API_URL}/api/links/${link.shortCode}`,
+                          `${import.meta.env.VITE_API_URL}/api/links/${link.short_code}`,
                         );
 
                         toast.success("Link copied successfully!");
