@@ -1,6 +1,8 @@
 const mysql = require("mysql2");
 
-const useSSL = process.env.DB_SSL === "true";
+const useSSL =
+  process.env.DB_SSL === "true" ||
+  (process.env.DB_HOST || "").includes("tidbcloud.com");
 
 const db = mysql.createPool({
   host: process.env.DB_HOST,

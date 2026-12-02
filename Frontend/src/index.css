@@ -1,1 +1,111 @@
 @import "tailwindcss";
+
+:root {
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --ink: #1f1b16;
+  --muted: #6b645a;
+  --line: #e7e0d4;
+  --accent: #e8590c;
+  --accent-dark: #c44a08;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg) !important;
+  background-image:
+    radial-gradient(circle at 15% 0%, #fde8d7 0, transparent 40%),
+    radial-gradient(circle at 90% 10%, #f6efe0 0, transparent 35%) !important;
+  color: var(--ink) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", Georgia, serif !important;
+  color: var(--ink) !important;
+  letter-spacing: -0.02em;
+}
+
+p,
+span,
+label,
+li {
+  color: var(--muted);
+}
+
+/* cards / panels */
+[class*="bg-"]:not(button):not(input) {
+  background-color: var(--card) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 8px 30px rgba(31, 27, 22, 0.06);
+}
+
+/* inputs */
+input,
+select,
+textarea {
+  background: #fffdf9 !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 12px !important;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+input::placeholder {
+  color: #a39a8c !important;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 4px rgba(232, 89, 12, 0.15) !important;
+}
+
+/* buttons */
+button {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    background 0.2s,
+    box-shadow 0.2s;
+  box-shadow: 0 6px 16px rgba(232, 89, 12, 0.28);
+}
+button:hover {
+  background: var(--accent-dark) !important;
+  transform: translateY(-1px);
+}
+button:active {
+  transform: translateY(0);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* feature pills / chips */
+[class*="rounded-full"] {
+  background: #fff3e8 !important;
+  color: var(--accent-dark) !important;
+  border: 1px solid #f7d9c2 !important;
+  box-shadow: none !important;
+}
+
+img {
+  border-radius: 12px;
+}
