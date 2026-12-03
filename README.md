@@ -11,19 +11,20 @@ A full-stack URL shortening and analytics platform built with **React, Node.js, 
 
 ## Screenshots
 
-# Home
-
+1 - Home
 ![Home](docs/screenshots/home.png)
-![Home features](docs/screenshots/home1.png)
 
-# Analytics Dashboard
+2 - Home1
+![Home1](docs/screenshots/home1.png)
 
+3 - Dashboard
 ![Dashboard](docs/screenshots/dashboard.png)
-![Top links and recent activity](docs/screenshots/dashboard1.png)
 
-# All Links
+4 - Dashboard1
+![Dashboard1](docs/screenshots/dashboard1.png)
 
-![All Links](docs/screenshots/link.png)
+5 - Link
+![Link](docs/screenshots/link.png)
 
 ## Features
 
