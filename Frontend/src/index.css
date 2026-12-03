@@ -8,8 +8,12 @@
   --line: #e7e0d4;
   --accent: #e8590c;
   --accent-dark: #c44a08;
+  --accent-soft: #fff3e8;
 }
 
+html {
+  scroll-behavior: smooth;
+}
 html,
 body,
 #root {
@@ -19,14 +23,21 @@ body,
 body {
   margin: 0;
   font-family: "Inter", system-ui, sans-serif;
-  background: var(--bg) !important;
+  background-color: var(--bg) !important;
   background-image:
-    radial-gradient(circle at 15% 0%, #fde8d7 0, transparent 40%),
-    radial-gradient(circle at 90% 10%, #f6efe0 0, transparent 35%) !important;
+    radial-gradient(circle at 12% 0%, #fde3cf 0, transparent 38%),
+    radial-gradient(circle at 92% 8%, #f6ecd9 0, transparent 34%) !important;
+  background-attachment: fixed !important;
   color: var(--ink) !important;
   -webkit-font-smoothing: antialiased;
 }
 
+::selection {
+  background: #fbd3b8;
+  color: var(--ink);
+}
+
+/* ---------- typography ---------- */
 h1,
 h2,
 h3 {
@@ -34,7 +45,6 @@ h3 {
   color: var(--ink) !important;
   letter-spacing: -0.02em;
 }
-
 p,
 span,
 label,
@@ -42,14 +52,58 @@ li {
   color: var(--muted);
 }
 
-/* cards / panels */
-[class*="bg-"]:not(button):not(input) {
-  background-color: var(--card) !important;
-  border-color: var(--line) !important;
-  box-shadow: 0 8px 30px rgba(31, 27, 22, 0.06);
+/* tailwind white / slate text -> readable on light theme */
+[class*="text-white"],
+[class*="text-slate"],
+[class*="text-gray"],
+[class*="text-zinc"],
+[class*="text-neutral"] {
+  color: var(--ink) !important;
+}
+[class*="text-white/"],
+[class*="text-slate-3"],
+[class*="text-slate-4"],
+[class*="text-gray-3"],
+[class*="text-gray-4"],
+[class*="text-gray-5"] {
+  color: var(--muted) !important;
+}
+table,
+td,
+th {
+  color: var(--ink);
+}
+th {
+  color: var(--muted) !important;
+  font-weight: 600;
 }
 
-/* inputs */
+/* gradient headline text (fixes white box + faded word) */
+[class*="bg-clip-text"] {
+  background-color: transparent !important;
+  background-image: linear-gradient(90deg, #1f1b16 0%, #e8590c 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ---------- cards / panels ---------- */
+[class*="bg-"]:not(button):not(input):not(select):not([class*="bg-clip"]):not(
+    [class*="bg-gradient"]
+  ) {
+  background-color: var(--card) !important;
+  box-shadow: 0 8px 30px rgba(31, 27, 22, 0.06);
+}
+[class*="border"] {
+  border-color: var(--line) !important;
+}
+[class*="border-l"] {
+  border-left-color: var(--accent) !important;
+}
+
+/* ---------- inputs ---------- */
 input,
 select,
 textarea {
@@ -72,7 +126,7 @@ textarea:focus {
   box-shadow: 0 0 0 4px rgba(232, 89, 12, 0.15) !important;
 }
 
-/* buttons */
+/* ---------- buttons ---------- */
 button {
   background: var(--accent) !important;
   color: #fff !important;
@@ -86,6 +140,9 @@ button {
     box-shadow 0.2s;
   box-shadow: 0 6px 16px rgba(232, 89, 12, 0.28);
 }
+button * {
+  color: #fff !important;
+}
 button:hover {
   background: var(--accent-dark) !important;
   transform: translateY(-1px);
@@ -96,16 +153,95 @@ button:active {
 
 a {
   color: var(--accent);
+  text-decoration: none;
 }
 
-/* feature pills / chips */
-[class*="rounded-full"] {
-  background: #fff3e8 !important;
+/* ---------- pills / badges ---------- */
+[class*="rounded-full"]:not(button) {
+  background: var(--accent-soft) !important;
   color: var(--accent-dark) !important;
   border: 1px solid #f7d9c2 !important;
   box-shadow: none !important;
 }
+[class*="rounded-full"][class*="red"]:not(button) {
+  background: #fdecec !important;
+  color: #b42318 !important;
+  border: 1px solid #f7caca !important;
+}
+
+/* table rows */
+tr {
+  transition: background 0.15s;
+}
+tbody tr:hover {
+  background: #fff8f1;
+}
 
 img {
   border-radius: 12px;
+}
+
+/* ---------- charts (recharts) ---------- */
+.recharts-bar-rectangle path,
+.recharts-bar-rectangle rect {
+  fill: var(--accent) !important;
+  fill-opacity: 0.92;
+}
+.recharts-line-curve {
+  stroke: var(--accent) !important;
+}
+.recharts-dot {
+  fill: var(--accent) !important;
+  stroke: #fff !important;
+}
+.recharts-cartesian-grid line {
+  stroke: var(--line) !important;
+  stroke-dasharray: 4 4;
+}
+.recharts-cartesian-axis-line,
+.recharts-cartesian-axis-tick-line {
+  stroke: var(--line) !important;
+}
+.recharts-text,
+.recharts-cartesian-axis-tick-value {
+  fill: var(--muted) !important;
+}
+.recharts-tooltip-cursor {
+  fill: rgba(232, 89, 12, 0.08) !important;
+}
+.recharts-default-tooltip {
+  background: #fff !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(31, 27, 22, 0.1);
+}
+.recharts-legend-icon {
+  fill: var(--accent) !important;
+}
+
+/* ---------- polish ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+#root > * {
+  animation: fadeUp 0.45s ease both;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #e6d9c8;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d9c6ae;
 }
