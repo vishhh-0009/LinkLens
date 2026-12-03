@@ -3,6 +3,7 @@
 A full-stack URL shortening and analytics platform built with **React, Node.js, Express and MySQL**. Shorten links, create custom aliases, generate QR codes, set expiry dates and track performance through a clean analytics dashboard.
 
 **Live demo:** https://link-lens-three.vercel.app
+
 **Backend API:** https://linklens-6p1j.onrender.com
 
 > The backend runs on a free Render instance, so the very first request after a period of inactivity can take 30 to 60 seconds while the server wakes up.
@@ -138,7 +139,7 @@ DB_USER=your_db_user
 DB_PASSWORD=your_db_password
 DB_NAME=your_db_name
 DB_PORT=3306
-DB_SSL=false
+DB_SSL=true
 ```
 
 ```bash
