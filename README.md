@@ -3,6 +3,7 @@
 A full-stack URL shortening and analytics platform built with **React, Node.js, Express and MySQL**. Shorten links, create custom aliases, generate QR codes, set expiry dates and track performance through a clean analytics dashboard.
 
 **Live demo:** https://link-lens-three.vercel.app
+
 **Backend API:** https://linklens-6p1j.onrender.com
 
 > The backend runs on a free Render instance, so the very first request after a period of inactivity can take 30 to 60 seconds while the server wakes up.
@@ -54,14 +55,27 @@ A full-stack URL shortening and analytics platform built with **React, Node.js, 
 
 ## System Architecture
 
-```mermaid
-flowchart LR
-    U[User Browser] -->|HTTPS| F[React + Vite Frontend<br/>Vercel]
-    F -->|REST API via Axios| B[Node.js + Express API<br/>Render]
-    B -->|mysql2 pool, TLS| D[(MySQL / TiDB Cloud)]
-    V[Visitor opens short link] -->|GET short code| B
-    B -->|lookup, expiry check, log click| D
-    B -->|HTTP redirect| T[Original URL]
+```text
+   User / Browser                        Visitor
+         |                                  |
+         v                                  | opens short link
++------------------+                        |
+| React Frontend   |                        |
+| (Vercel)         |                        |
++--------+---------+                        |
+         | REST API (Axios)                 |
+         v                                  |
++----------------------------+              |
+| Node.js + Express API      |<-------------+
+| (Render)                   |
++------+--------------+------+
+       |              |
+       | mysql2 (TLS) | redirect
+       v              v
++-------------+   +--------------+
+| MySQL       |   | Original URL |
+| (TiDB Cloud)|   +--------------+
++-------------+
 ```
 
 ### How a short link works
@@ -71,8 +85,6 @@ flowchart LR
 3. The API returns the short code and a QR code for the link.
 4. When someone opens the short link, the server looks up the code, checks that it has not expired, records the click and redirects to the original URL.
 5. The dashboard reads aggregated data (totals, top links, recent activity) from the analytics endpoint.
-
----
 
 ---
 
@@ -191,14 +203,6 @@ Both Vercel and Render redeploy automatically on every push to `main`.
 
 ---
 
-## Challenges Solved
-
-- **Production-only failures:** debugged a `404 /undefined/api/...` error caused by a missing `VITE_API_URL` build variable using the browser Network tab.
-- **Secure database connections:** fixed the `insecure transport` error from TiDB Cloud by enabling TLS in the `mysql2` pool, controlled by an environment flag so local development still works.
-- **Environment parity:** moved secrets out of the repository and into platform environment settings for Vercel and Render.
-
----
-
 ## Future Improvements
 
 - User accounts and per-user link dashboards
@@ -211,4 +215,5 @@ Both Vercel and Render redeploy automatically on every push to `main`.
 ## Author
 
 **Vishakha Ahirwar**
+
 GitHub: (https://github.com/vishhh-0009)
