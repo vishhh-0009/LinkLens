@@ -55,28 +55,7 @@ A full-stack URL shortening and analytics platform built with **React, Node.js, 
 
 ## System Architecture
 
-```text
-   User / Browser                        Visitor
-         |                                  |
-         v                                  | opens short link
-+------------------+                        |
-| React Frontend   |                        |
-| (Vercel)         |                        |
-+--------+---------+                        |
-         | REST API (Axios)                 |
-         v                                  |
-+----------------------------+              |
-| Node.js + Express API      |<-------------+
-| (Render)                   |
-+------+--------------+------+
-       |              |
-       | mysql2 (TLS) | redirect
-       v              v
-+-------------+   +--------------+
-| MySQL       |   | Original URL |
-| (TiDB Cloud)|   +--------------+
-+-------------+
-```
+![LinkLens System Architecture](docs/screenshots/architecture.png)
 
 ### How a short link works
 
